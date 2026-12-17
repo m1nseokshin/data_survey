@@ -1,11 +1,11 @@
 # data_survey
 
-졸업 후 진로에 관한 1분 설문. GitHub Pages로 배포하고, 응답은 구글 시트에 쌓는다.
+졸업 후 진로에 관한 1분 설문. https://gradsurvey.vercel.app 에 배포하고(main에 푸시하면 자동 배포), 응답은 구글 시트에 쌓는다. 예전 GitHub Pages 주소는 새 주소로 넘긴다.
 
 ## 데이터 흐름
 
 ```
-설문 페이지(GitHub Pages)  →  POST(JSON)  →  구글 앱스 스크립트(gas/Code.gs)  →  구글 시트 '응답' 탭
+설문 페이지(Vercel)  →  POST(JSON)  →  구글 앱스 스크립트(gas/Code.gs)  →  구글 시트 '응답' 탭
 ```
 
 1. 참가자가 들어오면 무작위 번호(`p` + 16자리)를 만들어 그 브라우저에만 저장한다.
