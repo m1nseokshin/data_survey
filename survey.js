@@ -4,7 +4,7 @@
    데이터 흐름은 README.md에 적어 두었다. 이름·학번·연락처는 묻지도 저장하지도 않는다.
    시험: ?test=1 (저장할 때 test로 표시), ?test=1&v=A 로 화면을 고를 수 있다. 실제 참가자는 화면을 고를 수 없다. */
 (() => {
-  const VER = "1";
+  const VER = "2";
   // 발표 자료의 계산값과 같아야 한다(dataLiteracyFinal 저장소의 scripts/survey/check_numbers.js가 확인한다).
   const AVG = {ba: 314.6, ma: 496.2};
   const FIELDS = {
@@ -19,7 +19,7 @@
   const q = new URLSearchParams(location.search), TEST = q.get("test") === "1";
   const KEY = TEST ? "gradsurvey.test" : "gradsurvey.v" + VER;
   const app = document.getElementById("app"), won = (n) => n.toLocaleString("ko-KR");
-  const MIN_VIEW = 5000; // 정보를 읽기 전에 넘기지 못하게 하는 최소 시간
+  const MIN_VIEW = 3000; // 정보를 읽기 전에 넘기지 못하게 하는 최소 시간
   const store = {
     get() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } },
     set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* 저장이 막힌 브라우저 */ } },
@@ -70,8 +70,8 @@
     <p>2024년 졸업자의 월평균 소득을 비교한 값입니다. 평균이므로 사람마다 다를 수 있습니다.</p></section>`;
   const cardB = (k) => { const f = FIELDS[k], top = Math.max(f.gap, f.tuition);
     return `<section class="card"><h2>${f.name} 석사가 본전을<br>찾는 나이는 <em>${f.age}세</em>입니다</h2>
-    <dl>${bar("졸업 후 10년 동안 덜 버는 돈", `${won(f.gap)}만 원`, f.gap / top * 100, true)}${bar("석사 2년 등록금(부산대)", `${won(f.tuition)}만 원`, f.tuition / top * 100)}</dl>
-    <p>바로 취업한 사람과 비교해, 석사의 더 높은 소득으로 두 비용을 메우는 나이입니다. 추정이므로 사람마다 다를 수 있습니다.</p></section>`; };
+    <dl>${bar("졸업 후 10년 동안 덜 버는 돈", `${won(f.gap)}만 원`, f.gap / top * 100, true)}${bar("석사 2년 등록금(부산대 예시)", `${won(f.tuition)}만 원`, f.tuition / top * 100)}</dl>
+    <p>석사의 더 높은 소득으로 두 비용을 메우는 나이를 추정한 값입니다. 등록금은 국립대인 부산대를 예로 들었으며, 학교와 사람마다 다를 수 있습니다.</p></section>`; };
 
   function intro() {
     show(0, `<h1>졸업 후 진로에 관한<br>1분 설문입니다</h1>
