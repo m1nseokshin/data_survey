@@ -6,6 +6,9 @@ body { margin: 0; background: #fff; color: #111; font-family: "Pretendard Variab
 main { max-width: 480px; min-height: 100vh; min-height: 100dvh; margin: 0 auto; padding: 44px 22px calc(24px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; }
 h1 { margin: 0; font-size: 27px; font-weight: 800; line-height: 1.35; letter-spacing: -.04em; outline: 0; }
 p { margin: 14px 0 0; font-size: 16px; line-height: 1.6; color: #55555c; }
+.who { margin: 0 0 12px; font-size: 15px; font-weight: 700; color: #d9480f; }
+.who + h1 { font-size: 32px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .small { font-size: 13.5px; color: #77777e; }
 .grow { flex: 1; min-height: 28px; }
 fieldset { border: 0; margin: 28px 0 0; padding: 0; }
